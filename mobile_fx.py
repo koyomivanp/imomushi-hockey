@@ -148,7 +148,7 @@ class MobileFX:
             ))
 
     def burst_breach(self, x: float, y: float, heading: float, player: int) -> None:
-        """貫通の見せ場 — 星形の閃光、衝撃の輪、かけら、「バリッ！」"""
+        """貫通の見せ場 — 星形の閃光、衝撃の輪、かけら"""
         self.impacts.append(Impact(x=x, y=y, angle=self.rng.uniform(-0.2, 0.2)))
         self.burst_shards(x, y, heading, player, count=26)
 
@@ -228,14 +228,6 @@ class MobileFX:
             pygame.draw.polygon(surf, PB_INK, _star_points(x, y, size + 9, size * 0.52 + 7, turn))
             pygame.draw.polygon(surf, PB_SUN, _star_points(x, y, size, size * 0.52, turn))
             pygame.draw.polygon(surf, PB_WHITE, _star_points(x, y, size * 0.56, size * 0.3, turn))
-        pop = min(1.0, impact.age / 0.09)
-        out = max(0.0, (k - 0.72) / 0.28)
-        scale = (0.5 + 0.7 * pop) * (1.0 - out * 0.6) * (1.0 + (1.0 - pop) * 0.5)
-        glyph = text_fit("バリッ！", 48, PB_SUN, max_width=MOBILE_W - 120, outline=PB_INK, outline_px=6)
-        zoomed = pygame.transform.rotozoom(glyph, math.degrees(impact.angle), scale)
-        # 画面の外へはみ出さない位置に出す
-        rect = zoomed.get_rect(center=(int(x), int(y) - 62))
-        surf.blit(zoomed, rect.clamp(surf.get_rect()))
 
     def draw(self, surf: pygame.Surface) -> None:
         flash = self.flash_alpha()
